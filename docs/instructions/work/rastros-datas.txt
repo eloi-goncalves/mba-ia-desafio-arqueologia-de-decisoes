@@ -1,0 +1,66 @@
+# Datas presentes em cada rastro (gerado em 2026-12-08 na Fase 01)
+# Fonte: arquivos versionados no commit base 683762f. Somente extração mecânica, sem interpretação.
+# Comandos:
+#   ISO:          grep -oE '20[0-9]{2}-[0-9]{2}-[0-9]{2}' <arquivo> | sort -u
+#   dd/mm[/aaaa]: grep -oE '\b[0-3]?[0-9]/[01]?[0-9](/20[0-9]{2})?\b' <arquivo> | sort -u   (formato do texto original; ano nem sempre explícito)
+#   por extenso:  grep -oiE '(janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro) de 20[0-9]{2}' <arquivo> | sort -u
+# Observação: datas em dd/mm sem ano NÃO são datas ISO no texto; para citá-las como data de ADR é preciso uma data ISO no mesmo rastro ou num commit citado.
+
+## contexto/LEIA-ME.md
+ISO (1): 2026-10-02 
+dd/mm[/aaaa]: (nenhuma)
+por extenso: (nenhuma)
+
+## contexto/atas/2019-04-02-kickoff-tecnico.md
+ISO (2): 2019-04-02 2026-09-28 
+dd/mm[/aaaa]: 05/04 09/04 10/04 10/05 12/04 26/04 
+por extenso: (nenhuma)
+
+## contexto/atas/2022-05-20-reuniao-tenancy.md
+ISO (6): 2022-05-20 2022-05-27 2022-06-10 2022-06-14 2022-06-17 2026-09-28 
+dd/mm[/aaaa]: 03/05 03/05/2022 03/06/2022 12/04/2022 17/05 
+por extenso: (nenhuma)
+
+## contexto/emails/2022-05-03-dpo-criptografia.md
+ISO (3): 2022-05-03 2022-05-04 2026-09-30 
+dd/mm[/aaaa]: (nenhuma)
+por extenso: (nenhuma)
+
+## contexto/slack/arquitetura.md
+ISO (45): 2019-05-14 2019-06-03 2019-07-01 2020-02-11 2020-02-12 2020-02-13 2020-02-14 2020-02-17 2020-02-18 2020-03-10 2020-03-11 2020-03-16 2020-05-06 2020-05-11 2020-10-05 2020-11-27 2021-02-17 2021-02-18 2021-02-22 2021-03-24 2021-06-07 2021-07-14 2021-08-10 2021-08-12 2021-08-13 2021-08-18 2021-08-19 2021-11-03 2022-01-19 2022-04-12 2022-04-14 2022-04-20 2022-05-20 2022-06-27 2022-09-14 2022-12-15 2023-07-05 2023-08-01 2024-02-07 2024-03-12 2024-03-13 2024-06-28 2024-08-05 2025-03-11 2026-09-29 
+dd/mm[/aaaa]: 9/1 
+por extenso: (nenhuma)
+
+## contexto/slack/geral.md
+ISO (34): 2022-01-10 2022-02-04 2022-03-18 2022-04-12 2022-06-14 2022-07-20 2022-10-03 2022-11-08 2022-11-09 2022-12-12 2023-01-10 2023-01-11 2023-02-16 2023-04-19 2023-05-09 2023-05-18 2023-05-24 2023-06-06 2023-06-07 2023-07-25 2023-09-12 2023-09-13 2023-10-17 2023-11-14 2023-12-19 2024-01-08 2024-04-02 2024-06-28 2024-08-05 2024-11-20 2024-12-13 2025-02-03 2025-07-22 2026-09-29 
+dd/mm[/aaaa]: 20/12 6/1 
+por extenso: (nenhuma)
+
+## docs/ARQUITETURA.md
+ISO (0): (nenhuma)
+dd/mm[/aaaa]: (nenhuma)
+por extenso: julho de 2019;
+
+## docs/postmortems/2022-04-12-deploy-travado.md
+ISO (5): 2022-04-12 2022-04-14 2022-04-22 2022-04-29 2022-05-20 
+dd/mm[/aaaa]: 12/04/2022 
+por extenso: (nenhuma)
+
+## Commits que criaram/alteraram cada rastro (git log --date=short --format='%h %ad %an | %s' 683762f -- <arquivo>)
+- contexto/LEIA-ME.md:
+    c6caa5f 2026-10-09 Camila Rocha | docs: exporta conversas, atas e e-mails para contexto/
+- contexto/atas/2019-04-02-kickoff-tecnico.md:
+    c6caa5f 2026-10-09 Camila Rocha | docs: exporta conversas, atas e e-mails para contexto/
+- contexto/atas/2022-05-20-reuniao-tenancy.md:
+    c6caa5f 2026-10-09 Camila Rocha | docs: exporta conversas, atas e e-mails para contexto/
+- contexto/emails/2022-05-03-dpo-criptografia.md:
+    c6caa5f 2026-10-09 Camila Rocha | docs: exporta conversas, atas e e-mails para contexto/
+- contexto/slack/arquitetura.md:
+    c6caa5f 2026-10-09 Camila Rocha | docs: exporta conversas, atas e e-mails para contexto/
+- contexto/slack/geral.md:
+    c6caa5f 2026-10-09 Camila Rocha | docs: exporta conversas, atas e e-mails para contexto/
+- docs/ARQUITETURA.md:
+    dd800dc 2019-07-03 Rafael Lima | atualiza doc de arquitetura
+    fd9a487 2019-06-14 Rafael Lima | documentação da arquitetura
+- docs/postmortems/2022-04-12-deploy-travado.md:
+    a3612e0 2022-04-14 Thiago Fonseca | docs: postmortem do deploy de 12/04

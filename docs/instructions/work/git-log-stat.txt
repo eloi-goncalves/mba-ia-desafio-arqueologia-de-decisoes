@@ -1,0 +1,1369 @@
+=== c5c258b 2019-04-01 Rafael Lima | projeto inicial (laravel 5.8)
+
+ .editorconfig                                      |  15 ++
+ .env.example                                       |  44 ++++
+ .gitattributes                                     |   6 +
+ .gitignore                                         |  13 ++
+ .styleci.yml                                       |  13 ++
+ app/Console/Kernel.php                             |  41 ++++
+ app/Exceptions/Handler.php                         |  50 +++++
+ .../Controllers/Auth/ForgotPasswordController.php  |  31 +++
+ app/Http/Controllers/Auth/LoginController.php      |  38 ++++
+ app/Http/Controllers/Auth/RegisterController.php   |  71 +++++++
+ .../Controllers/Auth/ResetPasswordController.php   |  38 ++++
+ .../Controllers/Auth/VerificationController.php    |  40 ++++
+ app/Http/Controllers/Controller.php                |  12 ++
+ app/Http/Kernel.php                                |  79 +++++++
+ app/Http/Middleware/Authenticate.php               |  20 ++
+ app/Http/Middleware/CheckForMaintenanceMode.php    |  16 ++
+ app/Http/Middleware/EncryptCookies.php             |  16 ++
+ app/Http/Middleware/RedirectIfAuthenticated.php    |  25 +++
+ app/Http/Middleware/TrimStrings.php                |  17 ++
+ app/Http/Middleware/TrustProxies.php               |  22 ++
+ app/Http/Middleware/VerifyCsrfToken.php            |  23 +++
+ app/Providers/AppServiceProvider.php               |  27 +++
+ app/Providers/AuthServiceProvider.php              |  29 +++
+ app/Providers/BroadcastServiceProvider.php         |  20 ++
+ app/Providers/EventServiceProvider.php             |  33 +++
+ app/Providers/RouteServiceProvider.php             |  72 +++++++
+ app/User.php                                       |  38 ++++
+ artisan                                            |  53 +++++
+ bootstrap/app.php                                  |  55 +++++
+ bootstrap/cache/.gitignore                         |   2 +
+ composer.json                                      |  58 ++++++
+ config/app.php                                     | 230 +++++++++++++++++++++
+ config/auth.php                                    | 102 +++++++++
+ config/broadcasting.php                            |  58 ++++++
+ config/cache.php                                   | 102 +++++++++
+ config/database.php                                | 146 +++++++++++++
+ config/filesystems.php                             |  68 ++++++
+ config/hashing.php                                 |  51 +++++
+ config/logging.php                                 |  93 +++++++++
+ config/mail.php                                    | 135 ++++++++++++
+ config/queue.php                                   |  86 ++++++++
+ config/services.php                                |  36 ++++
+ config/session.php                                 | 198 ++++++++++++++++++
+ config/view.php                                    |  35 ++++
+ database/.gitignore                                |   2 +
+ database/factories/UserFactory.php                 |  26 +++
+ .../2014_10_12_000000_create_users_table.php       |  35 ++++
+ ...4_10_12_100000_create_password_resets_table.php |  31 +++
+ database/seeds/DatabaseSeeder.php                  |  15 ++
+ docker-compose.yml                                 |  40 ++++
+ docker/Dockerfile                                  |  10 +
+ docker/nginx/default.conf                          |  26 +++
+ package.json                                       |  25 +++
+ phpunit.xml                                        |  33 +++
+ public/.htaccess                                   |  21 ++
+ public/css/app.css                                 |   8 +
+ public/favicon.ico                                 |   0
+ public/index.php                                   |  60 ++++++
+ public/js/app.js                                   |   1 +
+ public/robots.txt                                  |   2 +
+ public/web.config                                  |  28 +++
+ readme.md                                          |  72 +++++++
+ resources/js/app.js                                |  32 +++
+ resources/js/bootstrap.js                          |  41 ++++
+ resources/js/components/ExampleComponent.vue       |  23 +++
+ resources/lang/en/auth.php                         |  19 ++
+ resources/lang/en/pagination.php                   |  19 ++
+ resources/lang/en/passwords.php                    |  22 ++
+ resources/lang/en/validation.php                   | 150 ++++++++++++++
+ resources/sass/_variables.scss                     |  19 ++
+ resources/sass/app.scss                            |   8 +
+ resources/views/welcome.blade.php                  |  99 +++++++++
+ routes/api.php                                     |  17 ++
+ routes/channels.php                                |  15 ++
+ routes/console.php                                 |  17 ++
+ routes/web.php                                     |  15 ++
+ server.php                                         |  21 ++
+ storage/app/.gitignore                             |   3 +
+ storage/app/public/.gitignore                      |   2 +
+ storage/framework/.gitignore                       |   8 +
+ storage/framework/cache/.gitignore                 |   3 +
+ storage/framework/cache/data/.gitignore            |   2 +
+ storage/framework/sessions/.gitignore              |   2 +
+ storage/framework/testing/.gitignore               |   2 +
+ storage/framework/views/.gitignore                 |   2 +
+ storage/logs/.gitignore                            |   2 +
+ tests/CreatesApplication.php                       |  21 ++
+ tests/Feature/ExampleTest.php                      |  20 ++
+ tests/TestCase.php                                 |   9 +
+ tests/Unit/ExampleTest.php                         |  18 ++
+ webpack.mix.js                                     |  15 ++
+ 91 files changed, 3418 insertions(+)
+=== 92b00f0 2019-04-01 Rafael Lima | remove frontend do skeleton, vamos de blade puro
+
+ package.json                                 | 25 -----------------
+ public/css/app.css                           |  8 ------
+ public/js/app.js                             |  1 -
+ resources/js/app.js                          | 32 ----------------------
+ resources/js/bootstrap.js                    | 41 ----------------------------
+ resources/js/components/ExampleComponent.vue | 23 ----------------
+ resources/sass/_variables.scss               | 19 -------------
+ resources/sass/app.scss                      |  8 ------
+ webpack.mix.js                               | 15 ----------
+ 9 files changed, 172 deletions(-)
+=== 9657955 2019-04-03 Rafael Lima | config pt-br e timezone de sp
+
+ config/app.php                      |  8 +++----
+ resources/lang/pt_BR/auth.php       |  9 ++++++++
+ resources/lang/pt_BR/pagination.php |  8 +++++++
+ resources/lang/pt_BR/validation.php | 44 +++++++++++++++++++++++++++++++++++++
+ 4 files changed, 65 insertions(+), 4 deletions(-)
+=== 5a498bb 2019-04-04 Juliana Prado | layout base do painel
+
+ public/css/painel.css                    | 164 +++++++++++++++++++++++++++++++
+ resources/views/inicio.blade.php         |   8 ++
+ resources/views/layouts/painel.blade.php |  31 ++++++
+ resources/views/welcome.blade.php        |  99 -------------------
+ routes/web.php                           |   4 +-
+ 5 files changed, 204 insertions(+), 102 deletions(-)
+=== 4cef92a 2019-04-08 Rafael Lima | login do painel
+
+ .../Controllers/Auth/ForgotPasswordController.php  | 31 ----------
+ app/Http/Controllers/Auth/LoginController.php      | 60 +++++++++---------
+ app/Http/Controllers/Auth/RegisterController.php   | 71 ----------------------
+ .../Controllers/Auth/ResetPasswordController.php   | 38 ------------
+ .../Controllers/Auth/VerificationController.php    | 40 ------------
+ app/Http/Middleware/RedirectIfAuthenticated.php    |  2 +-
+ app/Models/User.php                                | 32 ++++++++++
+ app/User.php                                       | 38 ------------
+ config/auth.php                                    |  2 +-
+ database/factories/UserFactory.php                 |  3 +-
+ .../2014_10_12_000000_create_users_table.php       |  5 +-
+ resources/views/auth/login.blade.php               | 24 ++++++++
+ resources/views/layouts/painel.blade.php           |  9 +++
+ routes/web.php                                     |  8 ++-
+ 14 files changed, 111 insertions(+), 252 deletions(-)
+=== 8859caf 2019-04-10 Juliana Prado | cadastro de profissionais e servicos
+
+ app/Http/Controllers/ProfissionalController.php    | 14 +++++++++
+ app/Models/Profissional.php                        | 21 +++++++++++++
+ app/Models/Servico.php                             | 18 +++++++++++
+ ...019_04_10_103000_create_profissionais_table.php | 35 ++++++++++++++++++++++
+ .../2019_04_10_103100_create_servicos_table.php    | 32 ++++++++++++++++++++
+ resources/views/layouts/painel.blade.php           |  1 +
+ resources/views/profissionais/index.blade.php      | 26 ++++++++++++++++
+ routes/web.php                                     |  2 ++
+ 8 files changed, 149 insertions(+)
+=== 97b8ad5 2019-04-12 Juliana Prado | disponibilidade dos profissinais
+
+ app/Http/Controllers/ProfissionalController.php    |  2 +-
+ app/Models/Disponibilidade.php                     | 25 +++++++++++++++
+ app/Models/Profissional.php                        |  5 +++
+ ..._04_12_164500_create_disponibilidades_table.php | 36 ++++++++++++++++++++++
+ resources/views/profissionais/index.blade.php      |  8 +++++
+ 5 files changed, 75 insertions(+), 1 deletion(-)
+=== f29ed12 2019-04-16 Rafael Lima | pacientes: cadastro e listagem
+
+ app/Http/Controllers/PacienteController.php        | 30 ++++++++++++++++
+ app/Models/Paciente.php                            | 21 +++++++++++
+ .../2019_04_16_095000_create_pacientes_table.php   | 35 ++++++++++++++++++
+ resources/views/layouts/painel.blade.php           |  1 +
+ resources/views/pacientes/index.blade.php          | 41 ++++++++++++++++++++++
+ routes/web.php                                     |  3 ++
+ 6 files changed, 131 insertions(+)
+=== fb963ec 2019-04-18 Juliana Prado | agenda do dia (wip)
+
+ app/Http/Controllers/AgendaController.php          | 23 +++++++++++
+ app/Models/Agendamento.php                         | 44 ++++++++++++++++++++++
+ app/Models/Paciente.php                            |  5 +++
+ app/Models/Profissional.php                        |  5 +++
+ ...2019_04_18_171000_create_agendamentos_table.php | 42 +++++++++++++++++++++
+ resources/views/agenda/index.blade.php             | 17 +++++++++
+ resources/views/inicio.blade.php                   |  8 ----
+ resources/views/layouts/painel.blade.php           |  3 +-
+ routes/web.php                                     |  4 +-
+ 9 files changed, 141 insertions(+), 10 deletions(-)
+=== 0c9512e 2019-04-23 Juliana Prado | agenda do dia funcionando + criar agendamento
+
+ app/Http/Controllers/AgendaController.php      |  9 +++-
+ app/Http/Controllers/AgendamentoController.php | 60 ++++++++++++++++++++++++++
+ resources/views/agenda/index.blade.php         | 43 +++++++++++++++---
+ resources/views/agendamentos/create.blade.php  | 48 +++++++++++++++++++++
+ routes/web.php                                 |  3 ++
+ 5 files changed, 154 insertions(+), 9 deletions(-)
+=== d747518 2019-04-25 Rafael Lima | php-cs-fixer no projeto
+
+ .gitignore    |  1 +
+ .php_cs.dist  | 20 ++++++++++++++++++++
+ composer.json |  1 +
+ 3 files changed, 22 insertions(+)
+=== a465cf8 2019-04-30 Juliana Prado | mudar status do agendamento
+
+ app/Http/Controllers/AgendamentoController.php | 14 ++++++++++++++
+ app/Models/Agendamento.php                     |  6 ++++++
+ resources/views/agenda/index.blade.php         | 10 +++++++++-
+ routes/web.php                                 |  1 +
+ 4 files changed, 30 insertions(+), 1 deletion(-)
+=== 3b304c1 2019-05-06 Rafael Lima | wip tenancy
+
+ app/Models/Tenant.php                              | 19 ++++++++++++
+ app/Models/User.php                                |  6 ++++
+ app/Tenancy/GerenciadorSchemas.php                 | 18 ++++++++++++
+ .../2014_10_12_000000_create_users_table.php       |  1 +
+ .../2019_05_06_140000_create_tenants_table.php     | 34 ++++++++++++++++++++++
+ 5 files changed, 78 insertions(+)
+=== 7a4da6a 2019-05-08 Rafael Lima | schema por clinica: migrations da clinica separadas e search_path no middleware
+
+ app/Http/Kernel.php                                |  1 +
+ app/Http/Middleware/DefinirSchemaTenant.php        | 25 +++++++++++++
+ app/Providers/AppServiceProvider.php               |  3 +-
+ app/Tenancy/GerenciadorSchemas.php                 | 41 +++++++++++++++++++++-
+ ...019_04_10_103000_create_profissionais_table.php |  0
+ .../2019_04_10_103100_create_servicos_table.php    |  0
+ ..._04_12_164500_create_disponibilidades_table.php |  0
+ .../2019_04_16_095000_create_pacientes_table.php   |  0
+ ...2019_04_18_171000_create_agendamentos_table.php |  0
+ routes/web.php                                     |  2 +-
+ 10 files changed, 69 insertions(+), 3 deletions(-)
+=== 797ec44 2019-05-10 Rafael Lima | comando tenants:migrate
+
+ app/Console/Commands/TenantsMigrate.php | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+=== a9fcba1 2019-05-14 Juliana Prado | ajustes na agenda pra funcionar com o schema da clinica
+
+ app/Http/Controllers/AgendamentoController.php | 6 +++---
+ resources/views/layouts/painel.blade.php       | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+=== 47031f4 2019-05-17 Rafael Lima | comando pra criar clinica nova (tenants:criar)
+
+ app/Console/Commands/CriarTenant.php | 40 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+=== 04b0814 2019-05-22 Juliana Prado | testes basicos da agenda
+
+ phpunit.xml                    |  1 +
+ tests/Feature/ExampleTest.php  | 20 --------------------
+ tests/Feature/LoginTest.php    | 17 +++++++++++++++++
+ tests/Unit/AgendamentoTest.php | 14 ++++++++++++++
+ tests/Unit/ExampleTest.php     | 18 ------------------
+ 5 files changed, 32 insertions(+), 38 deletions(-)
+=== 594b7f2 2019-05-28 Juliana Prado | bloqueios de agenda (ferias, folga)
+
+ app/Http/Controllers/AgendamentoController.php     | 12 ++++++++
+ app/Models/Bloqueio.php                            | 24 +++++++++++++++
+ app/Models/Profissional.php                        |  5 ++++
+ .../2019_05_28_104000_create_bloqueios_table.php   | 35 ++++++++++++++++++++++
+ 4 files changed, 76 insertions(+)
+=== 2187466 2019-06-04 Rafael Lima | lembrete de consulta por email
+
+ .env.example                                       |  2 +
+ app/Console/Commands/EnviarLembretes.php           | 46 ++++++++++++++++++++++
+ app/Console/Kernel.php                             |  3 +-
+ app/Mail/LembreteConsulta.php                      | 29 ++++++++++++++
+ app/Models/Agendamento.php                         |  1 +
+ ...d_lembrete_enviado_em_to_agendamentos_table.php | 31 +++++++++++++++
+ resources/views/emails/lembrete.blade.php          |  9 +++++
+ 7 files changed, 119 insertions(+), 2 deletions(-)
+=== 33e9bfb 2019-06-07 Juliana Prado | upload de anexos no agendamento
+
+ app/Http/Controllers/AgendaController.php          |  2 +-
+ app/Http/Controllers/AnexoController.php           | 38 ++++++++++++++++++++++
+ app/Models/Agendamento.php                         |  5 +++
+ app/Models/Anexo.php                               | 26 +++++++++++++++
+ config/filesystems.php                             |  5 +++
+ .../2019_06_07_110000_create_anexos_table.php      | 37 +++++++++++++++++++++
+ public/css/painel.css                              | 11 +++++++
+ resources/views/agenda/index.blade.php             | 13 +++++++-
+ routes/web.php                                     |  3 ++
+ 9 files changed, 138 insertions(+), 2 deletions(-)
+=== bb17563 2019-06-11 Juliana Prado | corrige validacao do horario de fim
+
+ app/Http/Controllers/AgendamentoController.php | 4 ++--
+ resources/views/agendamentos/create.blade.php  | 4 ----
+ 2 files changed, 2 insertions(+), 6 deletions(-)
+=== fd9a487 2019-06-14 Rafael Lima | documentação da arquitetura
+
+ docs/ARQUITETURA.md | 69 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+=== e97c959 2019-06-19 Juliana Prado | seed pra desenvolvimento
+
+ database/seeds/DatabaseSeeder.php | 71 +++++++++++++++++++++++++++++++++++----
+ 1 file changed, 64 insertions(+), 7 deletions(-)
+=== 48fa4b5 2019-06-25 Rafael Lima | script de deploy na vps
+
+ scripts/crontab   |  2 ++
+ scripts/deploy.sh | 20 ++++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+=== d35a471 2019-06-28 Juliana Prado | ajustes de layout na agenda
+
+ public/css/painel.css                  | 17 +++++++++++++++++
+ resources/views/agenda/index.blade.php |  4 ++--
+ 2 files changed, 19 insertions(+), 2 deletions(-)
+=== dd800dc 2019-07-03 Rafael Lima | atualiza doc de arquitetura
+
+ docs/ARQUITETURA.md | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+=== 4115d91 2019-07-05 Juliana Prado | nao mandar lembrete pra agendamento cancelado
+
+ app/Console/Commands/EnviarLembretes.php | 1 +
+ 1 file changed, 1 insertion(+)
+=== d8f40fb 2019-07-15 Juliana Prado | ficha do paciente com historico de consultas
+
+ app/Http/Controllers/PacienteController.php | 15 +++++++++
+ public/css/painel.css                       | 16 +++++++++
+ resources/views/pacientes/show.blade.php    | 50 +++++++++++++++++++++++++++++
+ routes/web.php                              |  1 +
+ 4 files changed, 82 insertions(+)
+=== ec48c0a 2019-07-24 Rafael Lima | readme com setup local
+
+ README.md | 34 ++++++++++++++++++++++++++++++
+ readme.md | 72 ---------------------------------------------------------------
+ 2 files changed, 34 insertions(+), 72 deletions(-)
+=== 9f1bc34 2019-08-06 Juliana Prado | filtro por profissional na agenda
+
+ app/Http/Controllers/AgendaController.php | 7 +++++++
+ resources/views/agenda/index.blade.php    | 8 +++++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+=== abd9fdd 2019-08-20 Rafael Lima | log diario
+
+ .env.example | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+=== 2bc64ae 2019-09-10 Rafael Lima | sentry
+
+ .env.example               |  2 ++
+ app/Exceptions/Handler.php |  4 ++++
+ composer.json              |  3 ++-
+ config/sentry.php          | 23 +++++++++++++++++++++++
+ 4 files changed, 31 insertions(+), 1 deletion(-)
+=== 136dc02 2019-09-18 Juliana Prado | testes do comando de lembrete
+
+ tests/Feature/LembretesTest.php | 49 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+=== 21df2bb 2019-10-02 Juliana Prado | confirmacao antes de cancelar
+
+ resources/views/agenda/index.blade.php | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+=== 20ed8e7 2019-10-16 Juliana Prado | feriados bloqueiam a agenda
+
+ app/Http/Controllers/AgendamentoController.php |  6 +++++-
+ config/feriados.php                            | 21 +++++++++++++++++++++
+ 2 files changed, 26 insertions(+), 1 deletion(-)
+=== 6d40f5d 2019-11-05 Rafael Lima | tenants:migrate mostra progresso
+
+ app/Console/Commands/TenantsMigrate.php | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+=== a0379fe 2019-11-20 Juliana Prado | corigindo paginacao de pacientes
+
+ app/Http/Controllers/PacienteController.php | 2 +-
+ resources/views/pacientes/index.blade.php   | 2 ++
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+=== 5f57d55 2019-12-10 Rafael Lima | upgrade pro laravel 6 + php 7.4
+
+ .editorconfig                                   |  2 +-
+ app/Exceptions/Handler.php                      |  6 +++++-
+ app/Http/Controllers/Controller.php             |  4 ++--
+ app/Http/Kernel.php                             |  4 +++-
+ app/Http/Middleware/Authenticate.php            |  2 +-
+ app/Http/Middleware/RedirectIfAuthenticated.php |  3 ++-
+ app/Providers/AuthServiceProvider.php           |  2 +-
+ app/Providers/BroadcastServiceProvider.php      |  2 +-
+ app/Providers/EventServiceProvider.php          |  2 +-
+ app/Providers/RouteServiceProvider.php          |  9 ++++++++-
+ composer.json                                   | 23 ++++++++---------------
+ config/app.php                                  |  2 +-
+ config/auth.php                                 | 14 ++++++++++++++
+ config/database.php                             | 12 ++++++------
+ config/filesystems.php                          |  3 ++-
+ config/logging.php                              | 12 +++++++++++-
+ config/mail.php                                 |  4 ++--
+ config/queue.php                                |  1 +
+ config/services.php                             |  6 +-----
+ config/session.php                              |  2 +-
+ docker/Dockerfile                               |  4 ++--
+ phpunit.xml                                     | 13 +++++--------
+ resources/lang/en/passwords.php                 |  2 +-
+ resources/lang/en/validation.php                |  5 +++--
+ scripts/deploy.sh                               |  2 +-
+ 25 files changed, 84 insertions(+), 57 deletions(-)
+=== 607f9c8 2019-12-12 Juliana Prado | ajustes depois do upgrade (helpers de string)
+
+ app/Console/Commands/CriarTenant.php      | 5 +++--
+ app/Http/Controllers/AgendaController.php | 3 ++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+=== 9a30a65 2020-01-15 Juliana Prado | feriados de 2020
+
+ config/feriados.php | 3 +++
+ 1 file changed, 3 insertions(+)
+=== 3d4d4ac 2020-02-04 Marcos Teixeira | atualiza readme do setup
+
+ README.md | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+=== e4cf1d5 2020-02-12 Marcos Teixeira | redis e worker no docker-compose
+
+ .env.example                           |  2 +-
+ docker-compose.yml                     | 15 +++++++++++++++
+ docker/Dockerfile                      |  2 +-
+ scripts/deploy.sh                      |  1 +
+ scripts/supervisor/horalis-worker.conf | 10 ++++++++++
+ 5 files changed, 28 insertions(+), 2 deletions(-)
+=== 2fb26b9 2020-02-13 Marcos Teixeira | job de envio do lembrete
+
+ .env.example                           |  3 +-
+ app/Jobs/EnviarLembreteAgendamento.php | 54 ++++++++++++++++++++++++++++++++++
+ composer.json                          |  1 +
+ config/database.php                    |  2 +-
+ config/queue.php                       |  2 +-
+ 5 files changed, 59 insertions(+), 3 deletions(-)
+=== d79772d 2020-02-17 Marcos Teixeira | lembretes:enviar vira lembretes:enfileirar
+
+ README.md                                    |  4 +--
+ app/Console/Commands/EnfileirarLembretes.php | 38 ++++++++++++++++++++++
+ app/Console/Commands/EnviarLembretes.php     | 47 ----------------------------
+ app/Console/Kernel.php                       |  2 +-
+ tests/Feature/LembretesTest.php              | 16 +++++-----
+ 5 files changed, 49 insertions(+), 58 deletions(-)
+=== 6252025 2020-02-19 Marcos Teixeira | tabela de failed jobs
+
+ .../2019_08_19_000000_create_failed_jobs_table.php | 34 ++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+=== 8142e75 2020-02-27 Juliana Prado | evita lembrete duplicado na fila
+
+ app/Console/Commands/EnfileirarLembretes.php | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+=== 850b301 2020-03-10 Rafael Lima | interface de canal pros lembretes
+
+ app/Jobs/EnviarLembreteAgendamento.php    | 23 ++++++++++++++++++-----
+ app/Lembretes/Canais/EmailCanal.php       | 25 +++++++++++++++++++++++++
+ app/Lembretes/CanalLembrete.php           | 11 +++++++++++
+ app/Mail/LembreteConsulta.php             | 29 -----------------------------
+ app/Providers/AppServiceProvider.php      |  3 +++
+ resources/views/emails/lembrete.blade.php |  9 ---------
+ 6 files changed, 57 insertions(+), 43 deletions(-)
+=== 8aad430 2020-03-12 Marcos Teixeira | canal de sms (twilio)
+
+ app/Lembretes/Canais/SmsTwilio.php   | 43 ++++++++++++++++++++++++++++++++++++
+ app/Providers/AppServiceProvider.php | 11 ++++++++-
+ composer.json                        |  1 +
+ config/lembretes.php                 | 12 ++++++++++
+ 4 files changed, 66 insertions(+), 1 deletion(-)
+=== ecca671 2020-03-16 Marcos Teixeira | config dos lembretes no env
+
+ .env.example         | 5 +++++
+ config/lembretes.php | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+=== e28ebbc 2020-03-24 Juliana Prado | teleconsulta: link no agendamento
+
+ app/Http/Controllers/AgendamentoController.php     |  2 ++
+ app/Models/Agendamento.php                         |  1 +
+ ...add_link_teleconsulta_to_agendamentos_table.php | 31 ++++++++++++++++++++++
+ resources/views/agendamentos/create.blade.php      |  6 ++++-
+ 4 files changed, 39 insertions(+), 1 deletion(-)
+=== f6926c7 2020-03-26 Juliana Prado | mostra link da teleconsulta na agenda
+
+ public/css/painel.css                  | 5 +++++
+ resources/views/agenda/index.blade.php | 3 +++
+ 2 files changed, 8 insertions(+)
+=== b753a26 2020-04-02 Marcos Teixeira | link da teleconsulta no lembrete
+
+ app/Jobs/EnviarLembreteAgendamento.php | 4 ++++
+ 1 file changed, 4 insertions(+)
+=== 81630eb 2020-04-15 Juliana Prado | busca de pacientes por nome
+
+ app/Http/Controllers/PacienteController.php | 10 ++++++++--
+ resources/views/pacientes/index.blade.php   |  5 +++++
+ 2 files changed, 13 insertions(+), 2 deletions(-)
+=== 4c4d6a8 2020-05-06 Marcos Teixeira | testes dos canais de lembrete
+
+ tests/Unit/SmsTwilioTest.php | 47 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+=== 8b34128 2020-05-20 Juliana Prado | bloqueio de varios dias de uma vez
+
+ app/Http/Controllers/AgendamentoController.php     |  8 +++++-
+ app/Models/Bloqueio.php                            |  2 ++
+ ...5_20_114000_add_data_fim_to_bloqueios_table.php | 31 ++++++++++++++++++++++
+ 3 files changed, 40 insertions(+), 1 deletion(-)
+=== eb3dad3 2020-06-10 Rafael Lima | atualiza dependencias
+
+ composer.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+=== 8e6ba6a 2020-07-08 Marcos Teixeira | canal log pros lembretes em dev
+
+ .env.example                         |  1 +
+ app/Lembretes/Canais/LogCanal.php    | 30 ++++++++++++++++++++++++++++++
+ app/Providers/AppServiceProvider.php |  9 ++++++---
+ config/lembretes.php                 |  1 +
+ 4 files changed, 38 insertions(+), 3 deletions(-)
+=== 7be1f5e 2020-08-12 Juliana Prado | navegacao entre dias na agenda wip
+
+ app/Http/Controllers/AgendaController.php | 4 ++--
+ resources/views/agenda/index.blade.php    | 2 ++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+=== 873fa9f 2020-08-14 Juliana Prado | navegacao entre dias na agenda
+
+ public/css/painel.css                  | 5 +++++
+ resources/views/agenda/index.blade.php | 4 ++--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+=== 13eb367 2020-09-09 Marcos Teixeira | corrige telefone sem ddd no sms
+
+ app/Lembretes/Canais/SmsTwilio.php |  3 ++-
+ app/Lembretes/Telefone.php         | 24 ++++++++++++++++++++++++
+ tests/Unit/TelefoneTest.php        | 17 +++++++++++++++++
+ 3 files changed, 43 insertions(+), 1 deletion(-)
+=== fc66a73 2020-10-07 Juliana Prado | status faltou e realizado
+
+ app/Models/Agendamento.php | 6 ++++++
+ public/css/painel.css      | 8 ++++++++
+ 2 files changed, 14 insertions(+)
+=== 6bf72e2 2020-11-04 Marcos Teixeira | ajustes no layout do painel
+
+ public/css/painel.css                         | 4 ++++
+ resources/views/profissionais/index.blade.php | 2 +-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+=== 827eee1 2020-12-02 Rafael Lima | tenants:migrate segue se um schema falhar
+
+ app/Console/Commands/TenantsMigrate.php | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+=== 2069974 2021-01-12 Rafael Lima | chore: upgrade para laravel 8 e php 8.0
+
+ .editorconfig                                      |   3 +
+ .env.example                                       |   3 +-
+ .styleci.yml                                       |   3 +-
+ app/Console/Kernel.php                             |   9 --
+ app/Exceptions/Handler.php                         |  38 ++----
+ app/Http/Kernel.php                                |  31 ++---
+ app/Http/Middleware/EncryptCookies.php             |   2 +-
+ ...de.php => PreventRequestsDuringMaintenance.php} |   6 +-
+ app/Http/Middleware/RedirectIfAuthenticated.php    |  17 ++-
+ app/Http/Middleware/TrimStrings.php                |   3 +-
+ app/Http/Middleware/TrustHosts.php                 |  19 +++
+ app/Http/Middleware/TrustProxies.php               |  11 +-
+ app/Http/Middleware/VerifyCsrfToken.php            |   9 +-
+ app/Providers/AuthServiceProvider.php              |   4 +-
+ app/Providers/EventServiceProvider.php             |   4 +-
+ app/Providers/RouteServiceProvider.php             |  73 +++++------
+ composer.json                                      |  38 +++---
+ config/app.php                                     |   6 +-
+ config/auth.php                                    |  10 +-
+ config/broadcasting.php                            |   7 +-
+ config/cache.php                                   |  13 +-
+ config/cors.php                                    |  33 +++++
+ config/filesystems.php                             |  29 +++--
+ config/hashing.php                                 |   6 +-
+ config/logging.php                                 |  26 +++-
+ config/mail.php                                    | 138 +++++++++------------
+ config/queue.php                                   |   9 +-
+ config/session.php                                 |  14 ++-
+ ..._01_12_102000_add_uuid_to_failed_jobs_table.php |  31 +++++
+ docker/Dockerfile                                  |   4 +-
+ phpunit.xml                                        |  19 +--
+ public/index.php                                   |  49 ++++----
+ resources/lang/en/auth.php                         |   1 +
+ resources/lang/en/passwords.php                    |   4 +-
+ resources/lang/en/validation.php                   |  42 ++++---
+ scripts/deploy.sh                                  |   2 +-
+ server.php                                         |   2 +-
+ 37 files changed, 389 insertions(+), 329 deletions(-)
+=== 110855e 2021-01-14 Juliana Prado | fix: seeders e factories no formato do laravel 8
+
+ app/Models/User.php                            |  3 +-
+ database/factories/UserFactory.php             | 45 +++++++++++++-------------
+ database/{seeds => seeders}/DatabaseSeeder.php |  2 ++
+ 3 files changed, 27 insertions(+), 23 deletions(-)
+=== dedbf7d 2021-02-09 Beatriz Nogueira | chore: ajusta ambiente local
+
+ .env.example |  7 -------
+ README.md    | 22 +++++++++++-----------
+ 2 files changed, 11 insertions(+), 18 deletions(-)
+=== 4381c6b 2021-03-02 Beatriz Nogueira | feat(api): instala sanctum
+
+ app/Http/Kernel.php                                |  1 -
+ composer.json                                      |  1 +
+ config/sanctum.php                                 | 64 ++++++++++++++++++++++
+ ..._000001_create_personal_access_tokens_table.php | 35 ++++++++++++
+ routes/api.php                                     |  3 +-
+ 5 files changed, 102 insertions(+), 2 deletions(-)
+=== e75f608 2021-03-04 Beatriz Nogueira | feat(api): login do paciente por token
+
+ app/Http/Controllers/Api/V1/AuthController.php     | 47 ++++++++++++++++++++++
+ app/Http/Middleware/DefinirSchemaTenant.php        |  4 +-
+ app/Models/Paciente.php                            | 18 ++++++++-
+ ...1_03_04_111500_add_senha_to_pacientes_table.php | 32 +++++++++++++++
+ routes/api.php                                     |  6 +--
+ 5 files changed, 101 insertions(+), 6 deletions(-)
+=== c1f87bc 2021-03-09 Beatriz Nogueira | feat(api): horários livres do profissional
+
+ app/Http/Controllers/Api/V1/HorarioController.php | 67 +++++++++++++++++++++++
+ routes/api.php                                    |  3 +
+ 2 files changed, 70 insertions(+)
+=== 5d1b376 2021-03-11 Beatriz Nogueira | feat(api): agendamentos do paciente
+
+ .../Controllers/Api/V1/AgendamentoController.php   | 62 ++++++++++++++++++++++
+ app/Http/Resources/AgendamentoResource.php         | 20 +++++++
+ routes/api.php                                     |  2 +
+ 3 files changed, 84 insertions(+)
+=== b267361 2021-03-17 Beatriz Nogueira | feat(api): cancelamento pelo app
+
+ app/Http/Controllers/Api/V1/AgendamentoController.php | 12 ++++++++++++
+ routes/api.php                                        |  1 +
+ 2 files changed, 13 insertions(+)
+=== 4f09b9c 2021-03-23 Beatriz Nogueira | test(api): endpoints da v1
+
+ tests/Feature/Api/AgendamentosTest.php | 94 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 94 insertions(+)
+=== 7be0a67 2021-04-06 Marcos Teixeira | fix(api): retorna 409 quando o horário já foi ocupado
+
+ .../Controllers/Api/V1/AgendamentoController.php   | 41 ++++++++++++----------
+ 1 file changed, 22 insertions(+), 19 deletions(-)
+=== 7e10085 2021-04-20 Juliana Prado | feat: senha do app na ficha do paciente
+
+ app/Http/Controllers/PacienteController.php | 6 ++++++
+ resources/views/pacientes/index.blade.php   | 1 +
+ 2 files changed, 7 insertions(+)
+=== 69b2887 2021-05-11 Rafael Lima | chore: configuração para rodar atrás do load balancer
+
+ .env.example                         | 2 +-
+ app/Http/Middleware/TrustProxies.php | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+=== cad4e26 2021-06-08 Thiago Fonseca | chore: remove script de deploy da vps
+
+ README.md                              |  4 ----
+ scripts/crontab                        |  2 --
+ scripts/deploy.sh                      | 21 ---------------------
+ scripts/supervisor/horalis-worker.conf | 10 ----------
+ 4 files changed, 37 deletions(-)
+=== d93c79b 2021-06-15 Thiago Fonseca | feat(infra): scheduler em contêiner próprio
+
+ docker-compose.yml | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+=== 3f8c39d 2021-06-22 Thiago Fonseca | feat: rota de health check
+
+ routes/web.php               |  4 ++++
+ tests/Feature/HealthTest.php | 14 ++++++++++++++
+ 2 files changed, 18 insertions(+)
+=== 1cd87ff 2021-07-13 Beatriz Nogueira | feat(api): paginação na lista de agendamentos
+
+ app/Http/Controllers/Api/V1/AgendamentoController.php | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+=== 72295a3 2021-08-10 Thiago Fonseca | feat: disco s3 e serviço s3 local no compose
+
+ .env.example       |  8 +++++---
+ composer.json      |  1 +
+ docker-compose.yml | 23 +++++++++++++++++++++++
+ 3 files changed, 29 insertions(+), 3 deletions(-)
+=== 1eec607 2021-08-11 Juliana Prado | feat: anexos no s3 com url temporária
+
+ .env.example                             |  1 +
+ app/Anexos/ArmazenamentoAnexos.php       | 55 ++++++++++++++++++++++++++++++++
+ app/Http/Controllers/AnexoController.php | 18 +++--------
+ config/filesystems.php                   |  1 +
+ 4 files changed, 62 insertions(+), 13 deletions(-)
+=== 220dd2e 2021-08-12 Thiago Fonseca | chore: comando para migrar anexos locais para o s3
+
+ app/Console/Commands/MigrarAnexosParaS3.php | 59 +++++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+=== 4e96d46 2021-08-17 Thiago Fonseca | feat: sessões no redis
+
+ .env.example       | 4 ++--
+ config/cache.php   | 2 +-
+ config/session.php | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+=== 6ac7756 2021-08-24 Juliana Prado | fix: content-type dos anexos
+
+ app/Anexos/ArmazenamentoAnexos.php | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+=== e1f518b 2021-09-14 Marcos Teixeira | test: anexos com storage fake
+
+ tests/Feature/AnexoTest.php | 51 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+=== 5da94bb 2021-10-05 Beatriz Nogueira | feat(api): dados do profissional e do serviço no agendamento
+
+ app/Http/Controllers/Api/V1/AgendamentoController.php |  3 ++-
+ app/Http/Resources/AgendamentoResource.php            | 12 ++++++++++--
+ 2 files changed, 12 insertions(+), 3 deletions(-)
+=== 9a0c509 2021-11-09 Juliana Prado | feat: cor por status na agenda
+
+ public/css/painel.css | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+=== 70b1928 2021-12-07 Marcos Teixeira | chore: atualiza dependências
+
+ composer.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+=== ea99585 2022-01-18 Thiago Fonseca | chore(infra): postgres 13 no compose
+
+ docker-compose.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+=== 3c1ddda 2022-02-15 Marcos Teixeira | fix: valida dígitos do cpf no cadastro
+
+ app/Http/Controllers/PacienteController.php | 37 ++++++++++++-------------
+ app/Rules/Cpf.php                           | 42 +++++++++++++++++++++++++++++
+ 2 files changed, 61 insertions(+), 18 deletions(-)
+=== a00525b 2022-03-15 Beatriz Nogueira | fix(api): horários livres respeitam o fuso da clínica
+
+ app/Http/Controllers/Api/V1/HorarioController.php | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+=== bc6e413 2022-04-11 Beatriz Nogueira | feat: convênio no agendamento
+
+ app/Http/Controllers/AgendamentoController.php      |  2 ++
+ .../Controllers/Api/V1/AgendamentoController.php    |  2 ++
+ app/Http/Resources/AgendamentoResource.php          |  1 +
+ app/Models/Agendamento.php                          |  1 +
+ ...11_162000_add_convenio_to_agendamentos_table.php | 21 +++++++++++++++++++++
+ resources/views/agendamentos/create.blade.php       |  4 ++++
+ tests/Feature/Api/AgendamentosTest.php              | 16 ++++++++++++++++
+ 7 files changed, 47 insertions(+)
+=== a3612e0 2022-04-14 Thiago Fonseca | docs: postmortem do deploy de 12/04
+
+ docs/postmortems/2022-04-12-deploy-travado.md | 87 +++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
+=== d2bbdab 2022-04-20 Juliana Prado | chore: tenants:migrate registra no log o tempo de cada schema
+
+ app/Console/Commands/TenantsMigrate.php | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+=== 1be1d22 2022-05-10 Rafael Lima | feat: criptografia de cpf e notas clínicas
+
+ app/Http/Controllers/AgendamentoController.php         |  8 +++++---
+ app/Models/Agendamento.php                             |  2 ++
+ app/Models/Paciente.php                                | 18 ++++++++++++++++++
+ ..._05_10_142000_altera_cpf_para_text_em_pacientes.php | 16 ++++++++++++++++
+ resources/views/agendamentos/create.blade.php          |  4 ++++
+ resources/views/pacientes/show.blade.php               |  9 +++++++--
+ 6 files changed, 52 insertions(+), 5 deletions(-)
+=== 98ff77d 2022-05-12 Juliana Prado | feat: busca de paciente por cpf com hash
+
+ .env.example                                        |  2 ++
+ app/Criptografia/HashCpf.php                        | 16 ++++++++++++++++
+ app/Http/Controllers/PacienteController.php         | 14 ++++++++++++++
+ app/Models/Paciente.php                             | 11 +++++++++++
+ config/app.php                                      |  2 ++
+ ...05_12_110000_add_cpf_hash_to_pacientes_table.php | 21 +++++++++++++++++++++
+ public/css/painel.css                               |  9 +++++++++
+ resources/views/layouts/painel.blade.php            |  3 +++
+ resources/views/pacientes/index.blade.php           | 14 ++++++++++----
+ routes/web.php                                      |  1 +
+ 10 files changed, 89 insertions(+), 4 deletions(-)
+=== 1896d92 2022-05-17 Rafael Lima | chore: comando para criptografar dados existentes
+
+ .../Commands/CriptografarDadosPacientes.php        | 69 ++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+=== 0b019de 2022-05-24 Marcos Teixeira | test: criptografia de campos e busca por cpf
+
+ tests/Feature/CriptografiaTest.php | 32 ++++++++++++++++++++++++++++++++
+ tests/Unit/HashCpfTest.php         | 37 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 69 insertions(+)
+=== 396964c 2022-06-07 Rafael Lima | feat: escopo global de tenant nos models
+
+ app/Models/Agendamento.php           |  4 ++++
+ app/Models/Anexo.php                 |  4 ++++
+ app/Models/Bloqueio.php              |  4 ++++
+ app/Models/Disponibilidade.php       |  4 ++++
+ app/Models/Paciente.php              |  4 +++-
+ app/Models/Profissional.php          |  4 ++++
+ app/Models/Servico.php               |  4 ++++
+ app/Models/User.php                  |  8 ++------
+ app/Providers/AppServiceProvider.php |  2 ++
+ app/Tenancy/BelongsToTenant.php      | 27 +++++++++++++++++++++++++++
+ app/Tenancy/TenantContext.php        | 34 ++++++++++++++++++++++++++++++++++
+ app/Tenancy/TenantScope.php          | 18 ++++++++++++++++++
+ 12 files changed, 110 insertions(+), 7 deletions(-)
+=== e75b0d0 2022-06-08 Rafael Lima | feat: middleware IdentificarTenant
+
+ app/Http/Controllers/Controller.php       |  7 +++++++
+ app/Http/Kernel.php                       |  1 +
+ app/Http/Middleware/IdentificarTenant.php | 30 ++++++++++++++++++++++++++++++
+ routes/web.php                            |  2 +-
+ 4 files changed, 39 insertions(+), 1 deletion(-)
+=== 08fab1a 2022-06-09 Marcos Teixeira | feat: tabelas da clínica no schema public com tenant_id
+
+ ...019_04_10_103000_create_profissionais_table.php |  0
+ .../2019_04_10_103100_create_servicos_table.php    |  0
+ ..._04_12_164500_create_disponibilidades_table.php |  0
+ .../2019_04_16_095000_create_pacientes_table.php   |  0
+ ...2019_04_18_171000_create_agendamentos_table.php |  0
+ .../2019_05_28_104000_create_bloqueios_table.php   |  0
+ ...d_lembrete_enviado_em_to_agendamentos_table.php |  0
+ .../2019_06_07_110000_create_anexos_table.php      |  0
+ ..._000001_create_personal_access_tokens_table.php |  0
+ ...add_link_teleconsulta_to_agendamentos_table.php |  0
+ ...5_20_114000_add_data_fim_to_bloqueios_table.php |  0
+ ...1_03_04_111500_add_senha_to_pacientes_table.php |  0
+ ...1_162000_add_convenio_to_agendamentos_table.php |  0
+ ...10_142000_altera_cpf_para_text_em_pacientes.php |  0
+ ...5_12_110000_add_cpf_hash_to_pacientes_table.php |  0
+ ..._162000_add_tenant_id_to_tabelas_da_clinica.php | 44 ++++++++++++++++++++++
+ 16 files changed, 44 insertions(+)
+=== f60eb60 2022-06-14 Rafael Lima | chore: comando para copiar os dados dos schemas
+
+ app/Console/Commands/UnificarSchemas.php | 73 ++++++++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+=== f61f605 2022-06-21 Marcos Teixeira | test: isolamento entre clínicas
+
+ app/Models/Tenant.php                              |   3 +
+ database/factories/TenantFactory.php               |  23 +++++
+ database/factories/UserFactory.php                 |   2 +
+ tests/CriaClinica.php                              | 102 +++++++++++++++++++++
+ tests/Feature/CriptografiaTest.php                 |  42 +++++----
+ tests/Feature/LoginTest.php                        |  17 ----
+ tests/Feature/Painel/AgendaTest.php                |  46 ++++++++++
+ tests/Feature/Painel/LoginTest.php                 |  43 +++++++++
+ tests/Feature/Painel/PacienteTest.php              |  76 +++++++++++++++
+ .../Tenancy/IsolamentoEntreClinicasTest.php        |  83 +++++++++++++++++
+ tests/Unit/AgendamentoTest.php                     |  14 ---
+ 11 files changed, 404 insertions(+), 47 deletions(-)
+=== 827b1b7 2022-06-28 Rafael Lima | refactor: remove schema por clínica
+
+ app/Anexos/ArmazenamentoAnexos.php                 |  4 +-
+ app/Console/Commands/CriarTenant.php               | 41 ----------------
+ .../Commands/CriptografarDadosPacientes.php        | 54 +++++++++-----------
+ app/Console/Commands/EnfileirarLembretes.php       | 32 +++++-------
+ app/Console/Commands/TenantsMigrate.php            | 50 -------------------
+ app/Http/Controllers/AgendaController.php          |  2 +-
+ app/Http/Controllers/AgendamentoController.php     | 11 +++--
+ .../Controllers/Api/V1/AgendamentoController.php   |  1 +
+ app/Http/Controllers/Api/V1/AuthController.php     | 21 ++++----
+ app/Http/Controllers/Api/V1/HorarioController.php  |  3 +-
+ app/Http/Controllers/PacienteController.php        | 11 ++++-
+ app/Http/Kernel.php                                |  2 +-
+ app/Http/Middleware/DefinirSchemaTenant.php        | 27 ----------
+ .../Middleware/IdentificarTenantPorCabecalho.php   | 23 +++++++++
+ app/Jobs/EnviarLembreteAgendamento.php             | 34 +++++--------
+ app/Models/Tenant.php                              |  1 -
+ app/Providers/AppServiceProvider.php               |  2 -
+ app/Tenancy/GerenciadorSchemas.php                 | 57 ----------------------
+ config/lembretes.php                               |  2 +
+ database/factories/TenantFactory.php               |  1 -
+ ..._28_113000_remove_schema_from_tenants_table.php | 21 ++++++++
+ database/seeders/DatabaseSeeder.php                | 29 ++++++-----
+ routes/api.php                                     |  2 +-
+ routes/web.php                                     |  2 +-
+ tests/CriaClinica.php                              |  1 -
+ tests/Feature/LembretesTest.php                    | 49 -------------------
+ 26 files changed, 143 insertions(+), 340 deletions(-)
+=== 9356b12 2022-07-12 Beatriz Nogueira | fix(api): tenant identificado pelo dono do token
+
+ app/Http/Kernel.php                                |   1 -
+ .../Middleware/IdentificarTenantPorCabecalho.php   |  23 ----
+ routes/api.php                                     |   2 +-
+ tests/Feature/Api/AgendamentosTest.php             | 148 +++++++++------------
+ tests/Feature/Api/AuthTokenTest.php                |  43 ++++++
+ tests/Feature/Api/HorariosTest.php                 |  29 ++++
+ .../Tenancy/IsolamentoEntreClinicasTest.php        |  14 ++
+ 7 files changed, 151 insertions(+), 109 deletions(-)
+=== d7a7363 2022-08-09 Thiago Fonseca | chore: remove comandos de migração já executados
+
+ app/Console/Commands/MigrarAnexosParaS3.php | 59 -----------------------
+ app/Console/Commands/UnificarSchemas.php    | 73 -----------------------------
+ config/filesystems.php                      |  5 --
+ 3 files changed, 137 deletions(-)
+=== 9cae2ef 2022-09-13 Rafael Lima | chore: upgrade para laravel 9 e php 8.1
+
+ app/Exceptions/Handler.php                    | 13 ++++-
+ app/Http/Kernel.php                           |  7 +--
+ app/Http/Middleware/ValidateSignature.php     | 21 +++++++++
+ app/Providers/AuthServiceProvider.php         |  4 +-
+ app/Providers/RouteServiceProvider.php        | 12 ++---
+ composer.json                                 | 33 +++++++------
+ config/app.php                                | 68 ++++++++++-----------------
+ config/broadcasting.php                       | 10 +++-
+ config/cache.php                              |  8 ++--
+ config/database.php                           | 10 ++--
+ config/filesystems.php                        |  7 ++-
+ config/logging.php                            |  8 +++-
+ config/mail.php                               |  4 +-
+ config/sanctum.php                            |  4 +-
+ config/services.php                           |  1 +
+ config/session.php                            |  6 +--
+ docker/Dockerfile                             |  2 +-
+ {resources/lang => lang}/en/auth.php          |  0
+ {resources/lang => lang}/en/pagination.php    |  0
+ {resources/lang => lang}/en/passwords.php     |  0
+ {resources/lang => lang}/en/validation.php    | 55 +++++++++++++++-------
+ {resources/lang => lang}/pt_BR/auth.php       |  0
+ {resources/lang => lang}/pt_BR/pagination.php |  0
+ {resources/lang => lang}/pt_BR/validation.php |  0
+ phpunit.xml                                   | 20 ++++----
+ resources/views/agenda/index.blade.php        |  4 +-
+ resources/views/agendamentos/create.blade.php |  6 +--
+ server.php                                    | 21 ---------
+ 28 files changed, 176 insertions(+), 148 deletions(-)
+=== d83fcc2 2022-09-15 Thiago Fonseca | fix: ajustes para o flysystem 3
+
+ app/Anexos/ArmazenamentoAnexos.php | 13 +++++-----
+ config/filesystems.php             |  2 +-
+ tests/Feature/AnexoTest.php        | 51 --------------------------------------
+ tests/Feature/Painel/AnexoTest.php | 47 +++++++++++++++++++++++++++++++++++
+ 4 files changed, 55 insertions(+), 58 deletions(-)
+=== 8aad4ed 2022-10-04 Marcos Teixeira | feat: evento de mudança de status do agendamento
+
+ app/Events/AgendamentoStatusAlterado.php           | 17 +++++
+ app/Http/Controllers/AgendamentoController.php     |  3 +-
+ .../Controllers/Api/V1/AgendamentoController.php   |  3 +-
+ app/Models/Agendamento.php                         | 15 ++++
+ tests/Feature/Painel/AgendamentoTest.php           | 87 ++++++++++++++++++++++
+ 5 files changed, 121 insertions(+), 4 deletions(-)
+=== 9c5c3ab 2022-10-06 Marcos Teixeira | feat: listener registra mudanças de status no log
+
+ app/Listeners/RegistrarMudancaDeStatus.php | 19 +++++++++++++++++++
+ app/Providers/EventServiceProvider.php     |  5 +++++
+ 2 files changed, 24 insertions(+)
+=== 81c9949 2022-11-08 Juliana Prado | fix: lembretes saindo 3h adiantados
+
+ app/Console/Commands/EnfileirarLembretes.php       | 29 +++++---
+ .../Feature/Lembretes/EnfileirarLembretesTest.php  | 82 ++++++++++++++++++++++
+ 2 files changed, 100 insertions(+), 11 deletions(-)
+=== 0ff7246 2022-11-22 Beatriz Nogueira | fix(api): horários livres respeitam bloqueios
+
+ app/Http/Controllers/Api/V1/HorarioController.php | 25 +++++++++++++++++++++++
+ tests/Feature/Api/HorariosTest.php                | 18 ++++++++++++++++
+ 2 files changed, 43 insertions(+)
+=== 30f1859 2022-12-06 Marcos Teixeira | chore: atualiza dependências
+
+ composer.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+=== d179407 2023-01-10 Marcos Teixeira | chore: troca php-cs-fixer pelo pint
+
+ .gitignore    |  1 -
+ .php_cs.dist  | 20 --------------------
+ README.md     |  2 +-
+ composer.json |  2 +-
+ pint.json     |  3 +++
+ 5 files changed, 5 insertions(+), 23 deletions(-)
+=== 97ab0bf 2023-01-10 Marcos Teixeira | style: aplica o pint em todo o código
+
+ app/Anexos/ArmazenamentoAnexos.php                 |  5 +-
+ .../Commands/CriptografarDadosPacientes.php        |  3 +-
+ app/Console/Commands/EnfileirarLembretes.php       |  5 +-
+ app/Console/Kernel.php                             |  2 +-
+ app/Criptografia/HashCpf.php                       |  1 +
+ app/Events/AgendamentoStatusAlterado.php           |  9 +--
+ app/Exceptions/Handler.php                         |  6 +-
+ app/Http/Controllers/AgendaController.php          |  7 +-
+ app/Http/Controllers/AgendamentoController.php     |  7 +-
+ app/Http/Controllers/AnexoController.php           |  3 +-
+ .../Controllers/Api/V1/AgendamentoController.php   |  7 +-
+ app/Http/Controllers/Api/V1/AuthController.php     |  9 +--
+ app/Http/Controllers/Api/V1/HorarioController.php  |  5 +-
+ app/Http/Controllers/Auth/LoginController.php      |  5 +-
+ app/Http/Controllers/Controller.php                |  5 +-
+ app/Http/Controllers/PacienteController.php        | 13 ++--
+ app/Http/Controllers/ProfissionalController.php    |  1 +
+ app/Http/Kernel.php                                | 72 +++++++++++++-------
+ app/Http/Middleware/Authenticate.php               |  6 +-
+ app/Http/Middleware/EncryptCookies.php             |  1 +
+ app/Http/Middleware/IdentificarTenant.php          | 15 ++---
+ .../PreventRequestsDuringMaintenance.php           |  1 +
+ app/Http/Middleware/RedirectIfAuthenticated.php    | 12 ++--
+ app/Http/Middleware/TrimStrings.php                |  1 +
+ app/Http/Middleware/TrustHosts.php                 |  1 +
+ app/Http/Middleware/TrustProxies.php               |  1 +
+ app/Http/Middleware/ValidateSignature.php          |  1 +
+ app/Http/Middleware/VerifyCsrfToken.php            |  1 +
+ app/Http/Resources/AgendamentoResource.php         |  1 +
+ app/Jobs/EnviarLembreteAgendamento.php             |  7 +-
+ app/Lembretes/Canais/EmailCanal.php                |  5 +-
+ app/Lembretes/Canais/LogCanal.php                  |  3 +-
+ app/Lembretes/Canais/SmsTwilio.php                 |  5 +-
+ app/Lembretes/CanalLembrete.php                    |  1 +
+ app/Lembretes/Telefone.php                         |  1 +
+ app/Listeners/RegistrarMudancaDeStatus.php         |  3 +-
+ app/Models/Agendamento.php                         |  3 +-
+ app/Models/Anexo.php                               |  3 +-
+ app/Models/Bloqueio.php                            |  3 +-
+ app/Models/Disponibilidade.php                     |  3 +-
+ app/Models/Paciente.php                            |  5 +-
+ app/Models/Profissional.php                        |  3 +-
+ app/Models/Servico.php                             |  3 +-
+ app/Models/Tenant.php                              |  3 +-
+ app/Models/User.php                                |  5 +-
+ app/Providers/AppServiceProvider.php               |  9 +--
+ app/Providers/AuthServiceProvider.php              |  1 +
+ app/Providers/BroadcastServiceProvider.php         |  1 +
+ app/Providers/EventServiceProvider.php             |  5 +-
+ app/Providers/RouteServiceProvider.php             |  1 +
+ app/Rules/Cpf.php                                  |  1 +
+ app/Tenancy/BelongsToTenant.php                    |  7 +-
+ app/Tenancy/TenantContext.php                      |  1 +
+ app/Tenancy/TenantScope.php                        |  1 +
+ bootstrap/app.php                                  | 13 ++--
+ config/app.php                                     | 76 +++++++++++++++-------
+ config/auth.php                                    |  5 +-
+ config/broadcasting.php                            |  1 +
+ config/cache.php                                   |  1 +
+ config/cors.php                                    |  1 +
+ config/database.php                                |  1 +
+ config/feriados.php                                |  1 +
+ config/filesystems.php                             |  1 +
+ config/hashing.php                                 |  1 +
+ config/lembretes.php                               |  1 +
+ config/logging.php                                 |  1 +
+ config/mail.php                                    |  1 +
+ config/queue.php                                   |  1 +
+ config/sanctum.php                                 |  7 +-
+ config/sentry.php                                  |  1 +
+ config/services.php                                |  1 +
+ config/session.php                                 |  1 +
+ config/view.php                                    |  1 +
+ database/factories/TenantFactory.php               |  3 +-
+ database/factories/UserFactory.php                 |  5 +-
+ .../2014_10_12_000000_create_users_table.php       |  1 +
+ ...4_10_12_100000_create_password_resets_table.php |  5 +-
+ ...019_04_10_103000_create_profissionais_table.php |  1 +
+ .../2019_04_10_103100_create_servicos_table.php    |  1 +
+ ..._04_12_164500_create_disponibilidades_table.php |  1 +
+ .../2019_04_16_095000_create_pacientes_table.php   |  1 +
+ ...2019_04_18_171000_create_agendamentos_table.php |  1 +
+ .../2019_05_06_140000_create_tenants_table.php     |  1 +
+ .../2019_05_28_104000_create_bloqueios_table.php   |  1 +
+ ...d_lembrete_enviado_em_to_agendamentos_table.php |  1 +
+ .../2019_06_07_110000_create_anexos_table.php      |  1 +
+ .../2019_08_19_000000_create_failed_jobs_table.php |  1 +
+ ..._000001_create_personal_access_tokens_table.php |  1 +
+ ...add_link_teleconsulta_to_agendamentos_table.php |  1 +
+ ...5_20_114000_add_data_fim_to_bloqueios_table.php |  1 +
+ ..._01_12_102000_add_uuid_to_failed_jobs_table.php |  1 +
+ ...1_03_04_111500_add_senha_to_pacientes_table.php |  1 +
+ ...1_162000_add_convenio_to_agendamentos_table.php |  1 +
+ ...10_142000_altera_cpf_para_text_em_pacientes.php |  1 +
+ ...5_12_110000_add_cpf_hash_to_pacientes_table.php |  1 +
+ ..._162000_add_tenant_id_to_tabelas_da_clinica.php |  1 +
+ ..._28_113000_remove_schema_from_tenants_table.php |  1 +
+ database/seeders/DatabaseSeeder.php                |  5 +-
+ routes/api.php                                     |  1 +
+ routes/channels.php                                |  1 +
+ routes/console.php                                 |  1 +
+ routes/web.php                                     |  1 +
+ tests/CreatesApplication.php                       |  4 +-
+ tests/CriaClinica.php                              |  5 +-
+ tests/Feature/Api/AgendamentosTest.php             |  3 +-
+ tests/Feature/Api/AuthTokenTest.php                |  1 +
+ tests/Feature/Api/HorariosTest.php                 |  3 +-
+ tests/Feature/CriptografiaTest.php                 |  3 +-
+ tests/Feature/HealthTest.php                       |  1 +
+ .../Feature/Lembretes/EnfileirarLembretesTest.php  |  7 +-
+ tests/Feature/Painel/AgendaTest.php                |  1 +
+ tests/Feature/Painel/AgendamentoTest.php           |  5 +-
+ tests/Feature/Painel/AnexoTest.php                 |  3 +-
+ tests/Feature/Painel/LoginTest.php                 |  1 +
+ tests/Feature/Painel/PacienteTest.php              |  5 +-
+ .../Tenancy/IsolamentoEntreClinicasTest.php        |  5 +-
+ tests/TestCase.php                                 |  1 +
+ tests/Unit/HashCpfTest.php                         |  1 +
+ tests/Unit/SmsTwilioTest.php                       |  9 +--
+ tests/Unit/TelefoneTest.php                        |  5 +-
+ 120 files changed, 342 insertions(+), 169 deletions(-)
+=== 70931e1 2023-02-07 Beatriz Nogueira | fix(api): horários livres ignoram agendamentos cancelados
+
+ app/Http/Controllers/Api/V1/HorarioController.php | 1 +
+ tests/Feature/Api/HorariosTest.php                | 1 +
+ 2 files changed, 2 insertions(+)
+=== 6ed6dce 2023-03-14 Juliana Prado | feat: resumo do dia no topo da agenda
+
+ app/Http/Controllers/AgendaController.php | 1 +
+ public/css/painel.css                     | 4 ++++
+ resources/views/agenda/index.blade.php    | 7 +++++++
+ 3 files changed, 12 insertions(+)
+=== 3962b4f 2023-04-11 Thiago Fonseca | chore(infra): redis 7 e postgres 15
+
+ docker-compose.yml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+=== a08461f 2023-05-16 Marcos Teixeira | feat: busca de pacientes com scout (poc)
+
+ app/Models/Paciente.php | 14 +++++++++++++-
+ composer.json           |  3 +++
+ config/scout.php        | 32 ++++++++++++++++++++++++++++++++
+ 3 files changed, 48 insertions(+), 1 deletion(-)
+=== 0494bd3 2023-05-16 Thiago Fonseca | chore: meilisearch no compose
+
+ .env.example       |  4 ++++
+ docker-compose.yml | 10 ++++++++++
+ 2 files changed, 14 insertions(+)
+=== 8629f57 2023-05-18 Marcos Teixeira | feat: indexa pacientes no meilisearch
+
+ README.md                                   |  8 ++++++++
+ app/Http/Controllers/PacienteController.php | 13 ++++++-------
+ 2 files changed, 14 insertions(+), 7 deletions(-)
+=== a9de541 2023-06-06 Marcos Teixeira | Revert "feat: indexa pacientes no meilisearch"
+
+ README.md                                   |  8 --------
+ app/Http/Controllers/PacienteController.php | 13 +++++++------
+ 2 files changed, 7 insertions(+), 14 deletions(-)
+=== 307e564 2023-06-06 Marcos Teixeira | Revert "chore: meilisearch no compose"
+
+ .env.example       |  4 ----
+ docker-compose.yml | 10 ----------
+ 2 files changed, 14 deletions(-)
+=== c99efbb 2023-06-06 Marcos Teixeira | Revert "feat: busca de pacientes com scout (poc)"
+
+ app/Models/Paciente.php | 14 +-------------
+ composer.json           |  3 ---
+ config/scout.php        | 32 --------------------------------
+ 3 files changed, 1 insertion(+), 48 deletions(-)
+=== 40d1dc9 2023-07-11 Rafael Lima | chore: upgrade para laravel 10 e php 8.2
+
+ .dockerignore                                      |    9 +
+ .editorconfig                                      |    4 +-
+ .env.example                                       |   13 +-
+ .gitattributes                                     |   10 +-
+ .gitignore                                         |    8 +-
+ .styleci.yml                                       |   14 -
+ README.md                                          |   36 +-
+ app/Console/Kernel.php                             |    8 +-
+ app/Exceptions/Handler.php                         |   30 +-
+ app/Http/Kernel.php                                |   10 +-
+ app/Http/Middleware/Authenticate.php               |    9 +-
+ app/Http/Middleware/RedirectIfAuthenticated.php    |    9 +-
+ app/Http/Middleware/TrustHosts.php                 |    2 +-
+ app/Http/Middleware/TrustProxies.php               |    2 +-
+ app/Models/User.php                                |   12 +-
+ app/Providers/AppServiceProvider.php               |    8 +-
+ app/Providers/AuthServiceProvider.php              |    8 +-
+ app/Providers/BroadcastServiceProvider.php         |    4 +-
+ app/Providers/EventServiceProvider.php             |   14 +-
+ app/Providers/RouteServiceProvider.php             |   31 +-
+ artisan                                            |    2 +-
+ composer.json                                      |   52 +-
+ composer.lock                                      | 9718 ++++++++++++++++++++
+ config/app.php                                     |   62 +-
+ config/auth.php                                    |    8 +-
+ config/broadcasting.php                            |    1 +
+ config/cache.php                                   |    1 +
+ config/hashing.php                                 |    4 +-
+ config/logging.php                                 |    9 +
+ config/mail.php                                    |   28 +-
+ config/queue.php                                   |   16 +
+ config/sanctum.php                                 |   23 +-
+ config/sentry.php                                  |   95 +-
+ config/session.php                                 |   13 +
+ ..._expires_at_to_personal_access_tokens_table.php |   22 +
+ docker-compose.yml                                 |   67 +-
+ docker/Dockerfile                                  |   22 +-
+ docker/nginx/default.conf                          |    2 +-
+ docker/php/horalis.ini                             |    3 +
+ phpunit.xml                                        |   21 +-
+ routes/api.php                                     |   26 +-
+ routes/channels.php                                |    4 +-
+ routes/console.php                                 |    3 +-
+ routes/web.php                                     |   56 +-
+ tests/CreatesApplication.php                       |    4 +-
+ 45 files changed, 10145 insertions(+), 358 deletions(-)
+=== 9e96e89 2023-07-13 Beatriz Nogueira | fix: tipos de retorno depois do upgrade
+
+ app/Http/Controllers/AnexoController.php        |  7 ++--
+ app/Http/Controllers/Auth/LoginController.php   | 19 +++++-----
+ app/Http/Controllers/Controller.php             |  3 +-
+ app/Http/Controllers/PacienteController.php     | 31 +++++++---------
+ app/Http/Controllers/ProfissionalController.php |  7 ++--
+ app/Http/Resources/AgendamentoResource.php      |  3 +-
+ app/Jobs/EnviarLembreteAgendamento.php          | 12 +++----
+ app/Lembretes/Canais/EmailCanal.php             |  4 +--
+ app/Lembretes/Canais/LogCanal.php               | 11 ++----
+ app/Lembretes/Canais/SmsTwilio.php              | 28 ++++++---------
+ app/Lembretes/CanalLembrete.php                 |  4 +--
+ app/Lembretes/Telefone.php                      |  4 +--
+ app/Models/Agendamento.php                      | 26 +++++++-------
+ app/Models/Anexo.php                            |  3 +-
+ app/Models/Bloqueio.php                         |  3 +-
+ app/Models/Disponibilidade.php                  |  3 +-
+ app/Models/Paciente.php                         |  8 +++--
+ app/Models/Profissional.php                     |  7 ++--
+ app/Models/Tenant.php                           |  3 +-
+ app/Providers/AppServiceProvider.php            |  3 +-
+ app/Rules/Cpf.php                               | 16 ++++-----
+ database/factories/UserFactory.php              |  2 +-
+ tests/CriaClinica.php                           |  5 ++-
+ tests/Unit/SmsTwilioTest.php                    | 48 -------------------------
+ tests/Unit/TelefoneTest.php                     |  2 +-
+ 25 files changed, 102 insertions(+), 160 deletions(-)
+=== 7af58ab 2023-08-08 Juliana Prado | feat: lista de espera
+
+ app/Models/ListaEspera.php                         | 42 ++++++++++++++++++++++
+ ...2023_08_08_152000_create_lista_espera_table.php | 29 +++++++++++++++
+ 2 files changed, 71 insertions(+)
+=== 9a2bd0e 2023-08-10 Juliana Prado | feat: tela da lista de espera no painel
+
+ app/Http/Controllers/ListaEsperaController.php | 18 +++++++++++++
+ resources/views/layouts/painel.blade.php       |  1 +
+ resources/views/lista-espera/index.blade.php   | 36 ++++++++++++++++++++++++++
+ routes/web.php                                 |  2 ++
+ 4 files changed, 57 insertions(+)
+=== 174d1ba 2023-09-05 Marcos Teixeira | feat: canal de whatsapp pela cloud api
+
+ app/Lembretes/Canais/WhatsAppCloud.php | 48 ++++++++++++++++++++++++++++++++++
+ config/lembretes.php                   |  8 ++++++
+ 2 files changed, 56 insertions(+)
+=== e1dc55f 2023-09-06 Beatriz Nogueira | feat: opt-in de whatsapp no cadastro do paciente
+
+ app/Http/Controllers/PacienteController.php        |  6 +++++-
+ app/Models/Paciente.php                            |  2 ++
+ ...4000_add_aceita_whatsapp_to_pacientes_table.php | 22 ++++++++++++++++++++++
+ resources/views/pacientes/index.blade.php          |  5 ++++-
+ resources/views/pacientes/show.blade.php           |  2 ++
+ tests/CriaClinica.php                              |  1 +
+ tests/Feature/Painel/PacienteTest.php              |  2 ++
+ 7 files changed, 38 insertions(+), 2 deletions(-)
+=== 16d93d2 2023-09-12 Marcos Teixeira | feat: whatsapp como canal principal com fallback para sms
+
+ .env.example                             |  6 +++-
+ app/Lembretes/Canais/EmailCanal.php      |  5 +++
+ app/Lembretes/Canais/LogCanal.php        |  5 +++
+ app/Lembretes/Canais/SmsTwilio.php       |  9 ++---
+ app/Lembretes/Canais/WhatsAppCloud.php   |  5 +++
+ app/Lembretes/CanalComFallback.php       | 61 ++++++++++++++++++++++++++++++++
+ app/Lembretes/CanalLembrete.php          |  2 ++
+ app/Lembretes/FabricaDeCanais.php        | 35 ++++++++++++++++++
+ app/Lembretes/FalhaNoEnvioDoLembrete.php |  7 ++++
+ app/Providers/AppServiceProvider.php     | 14 ++------
+ config/lembretes.php                     |  2 +-
+ phpunit.xml                              |  1 +
+ 12 files changed, 134 insertions(+), 18 deletions(-)
+=== 0e38e8f 2023-09-19 Marcos Teixeira | test: fallback dos canais de lembrete
+
+ tests/Feature/Lembretes/EnviarLembreteTest.php | 97 ++++++++++++++++++++++++++
+ tests/Unit/CanalComFallbackTest.php            | 93 ++++++++++++++++++++++++
+ 2 files changed, 190 insertions(+)
+=== 92c28b7 2023-10-17 Juliana Prado | fix: lista de espera ordenada por data de entrada
+
+ app/Http/Controllers/ListaEsperaController.php | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+=== 3f24942 2023-11-14 Juliana Prado | feat: avisa a lista de espera quando um agendamento é cancelado
+
+ app/Listeners/AvisarListaEspera.php                | 40 ++++++++++++++++++++++
+ app/Models/ListaEspera.php                         |  1 +
+ app/Providers/EventServiceProvider.php             |  2 ++
+ ...103000_add_avisado_em_to_lista_espera_table.php | 22 ++++++++++++
+ resources/views/lista-espera/index.blade.php       |  4 ++-
+ 5 files changed, 68 insertions(+), 1 deletion(-)
+=== 5b4aca3 2023-12-05 Juliana Prado | chore: remove canal de e-mail dos lembretes
+
+ app/Lembretes/Canais/EmailCanal.php | 31 -------------------------------
+ 1 file changed, 31 deletions(-)
+=== 09c6423 2024-01-16 Beatriz Nogueira | feat(api): reagendamento pelo app
+
+ app/Http/Controllers/Api/V1/AgendamentoController.php | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+=== da7e7f6 2024-02-06 Marcos Teixeira | feat: comando de relatório de faltas
+
+ app/Console/Commands/RelatorioFaltas.php | 52 ++++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+=== c9c0c54 2024-02-08 Marcos Teixeira | feat: relatório de faltas por profissional
+
+ app/Console/Commands/RelatorioFaltas.php | 34 +++++++++++++++++++-------------
+ 1 file changed, 20 insertions(+), 14 deletions(-)
+=== 83763e2 2024-03-12 Thiago Fonseca | chore: ajusta timeout, tries e backoff dos jobs
+
+ app/Jobs/EnviarLembreteAgendamento.php | 6 ++++--
+ docker-compose.yml                     | 2 +-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+=== 6cffc93 2024-04-09 Beatriz Nogueira | test(api): reagendamento
+
+ tests/Feature/Api/AgendamentosTest.php | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+=== c83bd4a 2024-05-14 Rafael Lima | chore(infra): postgres 16
+
+ docker-compose.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+=== 9ca4b39 2024-06-11 Rafael Lima | chore: remove mailhog do compose
+
+ .env.example       | 4 +---
+ docker-compose.yml | 5 -----
+ 2 files changed, 1 insertion(+), 8 deletions(-)
+=== d1d3c8e 2024-08-20 Camila Rocha | chore: ajusta .env.example
+
+ .env.example | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+=== e5cb391 2024-09-10 Camila Rocha | test: middleware de tenant
+
+ tests/Feature/Tenancy/IdentificarTenantTest.php | 67 +++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+=== 4e03756 2024-09-24 Thiago Fonseca | chore(deps): sentry-laravel 4
+
+ composer.json     |   2 +-
+ composer.lock     | 973 +++++++-----------------------------------------------
+ config/sentry.php |  91 ++++-
+ 3 files changed, 198 insertions(+), 868 deletions(-)
+=== c982411 2024-10-08 Beatriz Nogueira | fix(api): 404 ao cancelar agendamento de outro paciente
+
+ app/Http/Controllers/Api/V1/AgendamentoController.php |  4 +---
+ tests/Feature/Api/AgendamentosTest.php                | 11 +++++++++++
+ 2 files changed, 12 insertions(+), 3 deletions(-)
+=== 239b90b 2024-11-12 Thiago Fonseca | chore(infra): gzip no nginx
+
+ docker-compose.yml        | 2 +-
+ docker/nginx/default.conf | 3 +++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+=== db89af8 2024-12-03 Marcos Teixeira | fix: relatório de faltas contava cancelados
+
+ app/Console/Commands/RelatorioFaltas.php |  1 +
+ tests/Feature/RelatorioFaltasTest.php    | 29 +++++++++++++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+=== e3b2252 2025-01-21 Camila Rocha | refactor: extrai disponibilidade da agenda para um serviço
+
+ app/Agenda/Disponibilidade.php                 | 88 ++++++++++++++++++++++++++
+ app/Console/Commands/RelatorioFaltas.php       |  2 +-
+ app/Http/Controllers/AgendaController.php      | 20 +++---
+ app/Http/Controllers/AgendamentoController.php | 55 ++++++----------
+ app/Models/Tenant.php                          |  6 ++
+ 5 files changed, 123 insertions(+), 48 deletions(-)
+=== a09664a 2025-01-23 Camila Rocha | test: serviço de disponibilidade
+
+ tests/Feature/Agenda/DisponibilidadeTest.php | 65 ++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+=== 8cd4f7d 2025-02-18 Beatriz Nogueira | refactor(api): horários livres usam o serviço de disponibilidade
+
+ .../Controllers/Api/V1/AgendamentoController.php   | 44 ++++++------
+ app/Http/Controllers/Api/V1/HorarioController.php  | 79 +++-------------------
+ tests/Feature/Api/AgendamentosTest.php             | 15 ++++
+ 3 files changed, 48 insertions(+), 90 deletions(-)
+=== eff7ee9 2025-03-11 Thiago Fonseca | chore(infra): entrypoint aguarda o postgres e roda migrations
+
+ docker-compose.yml        | 27 +++++++++++++++++++++++----
+ docker/Dockerfile         |  2 ++
+ docker/aguardar-banco.php | 15 +++++++++++++++
+ docker/entrypoint.sh      | 18 ++++++++++++++++++
+ 4 files changed, 58 insertions(+), 4 deletions(-)
+=== c068e49 2025-04-15 Marcos Teixeira | fix: lembrete para agendamento confirmado
+
+ app/Console/Commands/EnfileirarLembretes.php | 31 ++++++++++++++--------------
+ app/Jobs/EnviarLembreteAgendamento.php       |  2 +-
+ app/Models/Agendamento.php                   |  5 +++++
+ 3 files changed, 22 insertions(+), 16 deletions(-)
+=== d6c4aec 2025-05-13 Camila Rocha | chore: seed com datas relativas ao dia
+
+ database/seeders/ClinicaBemEstarSeeder.php | 106 +++++++++++++++++++++++++++++
+ database/seeders/DatabaseSeeder.php        |  67 ++----------------
+ database/seeders/FisioMovimentoSeeder.php  |  61 +++++++++++++++++
+ 3 files changed, 173 insertions(+), 61 deletions(-)
+=== 9b91cf8 2025-06-10 Beatriz Nogueira | fix(api): rejeita data no passado na busca de horários
+
+ app/Http/Controllers/Api/V1/HorarioController.php |  2 +-
+ tests/Feature/Api/HorariosTest.php                | 12 ++++++++++++
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+=== 23ac85a 2025-07-08 Thiago Fonseca | chore(infra): bucket criado na subida do s3 local
+
+ .env.example       |  4 ++--
+ docker-compose.yml | 22 +++-------------------
+ 2 files changed, 5 insertions(+), 21 deletions(-)
+=== 034da54 2025-08-12 Marcos Teixeira | style: ajustes de layout no painel
+
+ public/css/painel.css                    | 4 ++--
+ resources/views/layouts/painel.blade.php | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+=== dafd64b 2025-09-16 Camila Rocha | docs: atualiza readme
+
+ README.md | 57 ++++++++++++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 46 insertions(+), 11 deletions(-)
+=== 5bedfc9 2025-10-14 Thiago Fonseca | chore: testes usam o banco horalis_test
+
+ docker-compose.yml                     | 1 +
+ docker/postgres/criar-banco-testes.sql | 1 +
+ phpunit.xml                            | 2 +-
+ 3 files changed, 3 insertions(+), 1 deletion(-)
+=== 989d7cc 2025-11-18 Camila Rocha | chore: imagens do compose com tag fixa
+
+ docker-compose.yml | 6 +++---
+ docker/Dockerfile  | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+=== c6caa5f 2026-10-09 Camila Rocha | docs: exporta conversas, atas e e-mails para contexto/
+
+ contexto/LEIA-ME.md                            |  20 +++
+ contexto/atas/2019-04-02-kickoff-tecnico.md    |  85 ++++++++++++
+ contexto/atas/2022-05-20-reuniao-tenancy.md    |  88 ++++++++++++
+ contexto/emails/2022-05-03-dpo-criptografia.md |  65 +++++++++
+ contexto/slack/arquitetura.md                  | 178 +++++++++++++++++++++++++
+ contexto/slack/geral.md                        | 127 ++++++++++++++++++
+ 6 files changed, 563 insertions(+)
+=== 683762f 2026-11-26 PierryMedeiros | docs: enunciado do desafio
+
+ README.md | 237 ++++++++++++++++++++++++++++++++++++++++++++++++++------------
+ 1 file changed, 192 insertions(+), 45 deletions(-)

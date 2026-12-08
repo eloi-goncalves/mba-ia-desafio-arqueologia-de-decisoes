@@ -1,0 +1,82 @@
+--- 5b4aca3 2023-12-05 chore: remove canal de e-mail dos lembretes
+
+app/Lembretes/Canais/EmailCanal.php
+--- 9e96e89 2023-07-13 fix: tipos de retorno depois do upgrade
+
+tests/Unit/SmsTwilioTest.php
+--- 40d1dc9 2023-07-11 chore: upgrade para laravel 10 e php 8.2
+
+.styleci.yml
+--- c99efbb 2023-06-06 Revert "feat: busca de pacientes com scout (poc)"
+
+config/scout.php
+--- d179407 2023-01-10 chore: troca php-cs-fixer pelo pint
+
+.php_cs.dist
+--- d83fcc2 2022-09-15 fix: ajustes para o flysystem 3
+
+tests/Feature/AnexoTest.php
+--- 9cae2ef 2022-09-13 chore: upgrade para laravel 9 e php 8.1
+
+server.php
+--- d7a7363 2022-08-09 chore: remove comandos de migração já executados
+
+app/Console/Commands/MigrarAnexosParaS3.php
+app/Console/Commands/UnificarSchemas.php
+--- 9356b12 2022-07-12 fix(api): tenant identificado pelo dono do token
+
+app/Http/Middleware/IdentificarTenantPorCabecalho.php
+--- 827b1b7 2022-06-28 refactor: remove schema por clínica
+
+app/Console/Commands/CriarTenant.php
+app/Console/Commands/TenantsMigrate.php
+app/Http/Middleware/DefinirSchemaTenant.php
+app/Tenancy/GerenciadorSchemas.php
+tests/Feature/LembretesTest.php
+--- f61f605 2022-06-21 test: isolamento entre clínicas
+
+tests/Feature/LoginTest.php
+tests/Unit/AgendamentoTest.php
+--- cad4e26 2021-06-08 chore: remove script de deploy da vps
+
+scripts/crontab
+scripts/deploy.sh
+scripts/supervisor/horalis-worker.conf
+--- 850b301 2020-03-10 interface de canal pros lembretes
+
+app/Mail/LembreteConsulta.php
+resources/views/emails/lembrete.blade.php
+--- d79772d 2020-02-17 lembretes:enviar vira lembretes:enfileirar
+
+app/Console/Commands/EnviarLembretes.php
+--- ec48c0a 2019-07-24 readme com setup local
+
+readme.md
+--- 04b0814 2019-05-22 testes basicos da agenda
+
+tests/Feature/ExampleTest.php
+tests/Unit/ExampleTest.php
+--- fb963ec 2019-04-18 agenda do dia (wip)
+
+resources/views/inicio.blade.php
+--- 4cef92a 2019-04-08 login do painel
+
+app/Http/Controllers/Auth/ForgotPasswordController.php
+app/Http/Controllers/Auth/RegisterController.php
+app/Http/Controllers/Auth/ResetPasswordController.php
+app/Http/Controllers/Auth/VerificationController.php
+app/User.php
+--- 5a498bb 2019-04-04 layout base do painel
+
+resources/views/welcome.blade.php
+--- 92b00f0 2019-04-01 remove frontend do skeleton, vamos de blade puro
+
+package.json
+public/css/app.css
+public/js/app.js
+resources/js/app.js
+resources/js/bootstrap.js
+resources/js/components/ExampleComponent.vue
+resources/sass/_variables.scss
+resources/sass/app.scss
+webpack.mix.js
